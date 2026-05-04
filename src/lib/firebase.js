@@ -1,6 +1,9 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import {
+  getFirestore,
+  initializeFirestore
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { getStorage } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
 
 function getFirebaseConfig() {
@@ -22,11 +25,22 @@ export function initializeFirebase() {
   }
 
   const app = initializeApp(firebaseConfig);
+  let db;
+
+  try {
+    // Avoid flaky HTTP/3/QUIC streaming behavior seen on some networks/browsers.
+    db = initializeFirestore(app, {
+      experimentalForceLongPolling: true,
+      useFetchStreams: false
+    });
+  } catch {
+    db = getFirestore(app);
+  }
 
   return {
     status: "Firebase config loaded.",
     auth: getAuth(app),
-    db: getFirestore(app),
+    db,
     storage: getStorage(app)
   };
 }

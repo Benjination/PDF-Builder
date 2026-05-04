@@ -12,7 +12,7 @@ pnpm-debug.log*
 
 # Local config
 src/config.js
-firebaseConfig.js
+firebase/firebaseConfig.js
 
 
 # macOS
