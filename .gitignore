@@ -1,0 +1,27 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local config
+src/config.js
+firebaseConfig.js
+
+
+# macOS
+.DS_Store
+
+# Office temp files
+~$*
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
